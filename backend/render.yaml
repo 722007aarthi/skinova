@@ -1,0 +1,14 @@
+services:
+  - type: web
+    name: skinova-backend
+    env: python
+    rootDir: backend
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.11
+      - key: MONGODB_URL
+        value: mongodb+srv://<your-mongodb-atlas-url>
+      - key: DATABASE_NAME
+        value: skinova_db
